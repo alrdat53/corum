@@ -1,0 +1,12 @@
+{
+  "name": "chromium-browser",
+  "version": "1.0.0",
+  "description": "A minimal desktop browser built on Chromium (Electron) with built-in DevTools",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}
