@@ -1,6 +1,7 @@
 package com.example.chromiumbrowser
 
 import android.annotation.SuppressLint
+import androidx.activity.OnBackPressedCallback
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.KeyEvent
@@ -43,7 +44,7 @@ class MainActivity : AppCompatActivity() {
         btnReload = findViewById(R.id.btnReload)
 
         // Keep the address bar clear of the status bar / notch.
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.address).rootView) { root, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(address.rootView) { root, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             root.updatePadding(top = bars.top, bottom = bars.bottom)
             WindowInsetsCompat.CONSUMED
@@ -128,9 +129,11 @@ class MainActivity : AppCompatActivity() {
             load(intent?.dataString ?: HOME)
         }
 
-        onBackPressedDispatcher.addCallback(this) {
-            if (webView.canGoBack()) webView.goBack() else finish()
-        }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (webView.canGoBack()) webView.goBack() else finish()
+            }
+        })
 
         updateChrome()
     }
